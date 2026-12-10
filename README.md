@@ -20,6 +20,14 @@ These rules are a prototype design and may change during implementation. The sce
 
 - [Technical design](DESIGN.md): rules, state model, and implementation boundaries.
 
-## Development
+## Run the terminal prototype
 
-The project currently uses only the Python standard library. Run instructions will be added when the first playable command-line simulation exists.
+Requirements: Python 3.10 or newer. The project uses only the Python standard library.
+
+From the repository root, run:
+
+```bash
+python -m src.strategy_sandbox.cli
+```
+
+Both Red and Blue are controlled manually. On each turn, enter a unit ID and a destination as `row column`, such as `2 1`. Rows and columns start at zero. Type `q` at the unit prompt to quit. Invalid moves are rejected without advancing the match.
