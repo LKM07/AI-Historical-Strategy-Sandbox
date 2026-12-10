@@ -38,7 +38,7 @@ def play() -> None:
     config = ScenarioConfig()
     state = create_initial_state(config)
 
-    print("AI Historical Strategy Sandbox — terminal prototype")
+    print("AI Historical Strategy Sandbox - terminal prototype")
     print("Both teams are controlled by people. Type q when asked for a unit to quit.")
     print("The ## cells form the central control zone. Coordinates are row column.\n")
 
