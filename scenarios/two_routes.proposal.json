@@ -1,0 +1,17 @@
+{
+  "status": "proposal_not_loaded_by_game_engine",
+  "scenario_id": "two_routes_draft_1",
+  "width": 9,
+  "height": 9,
+  "blocked_cells": [[2, 2], [3, 2], [5, 2], [6, 2], [2, 6], [3, 6], [5, 6], [6, 6]],
+  "control_zone": [[3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5], [5, 3], [5, 4], [5, 5]],
+  "starting_units": [
+    {"unit_id": "red-1", "team": "red", "position": [3, 0]},
+    {"unit_id": "red-2", "team": "red", "position": [5, 0]},
+    {"unit_id": "blue-1", "team": "blue", "position": [3, 8]},
+    {"unit_id": "blue-2", "team": "blue", "position": [5, 8]}
+  ],
+  "short_route_gates": {"red": [4, 2], "blue": [4, 6]},
+  "proposed_target_score": 3,
+  "proposed_max_rounds": 16
+}

@@ -6,6 +6,10 @@ The project owner selected fictional terrain for the next learning experiments, 
 
 Immediate work uses two transparent behavioral baselines on the existing grid. Subsequent terrain design should define explicit movement rules, objectives, and tradeoffs before implementation. Historical sources, reconstruction assumptions, and asymmetric historical conditions will require a separate discussion.
 
+## 2026-12-11: Investigate route choice first
+
+The project owner selected a short route that can be blocked by occupancy versus a longer route with more bypass space. Splitting forces between multiple scoring objectives is deferred. The first candidate layout and its geometry checks are documented in [Two Routes](TERRAIN_PROPOSAL.md). Terrain gameplay and route-aware policies are pending implementation; geometry evidence must not be described as a completed match experiment.
+
 ## Continuing working agreements
 
 - Repository name: `AI-Historical-Strategy-Sandbox`.

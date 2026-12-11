@@ -24,6 +24,7 @@ These rules are a prototype design and may change during implementation. The sce
 - [Learning guide](docs/LEARNING_GUIDE.md): how the files fit together and what to study next.
 - [Policy experiment](docs/POLICIES.md): baseline definitions, experimental conditions, results, and limitations.
 - [Project decisions](docs/DECISIONS.md): agreed direction and working arrangements.
+- [First terrain proposal](docs/TERRAIN_PROPOSAL.md): a selected route-choice direction, map diagram, and verified geometry. This draft is not yet playable.
 
 ## Run the terminal prototype
 
@@ -77,6 +78,14 @@ The experiment swaps Red/Blue assignments and includes two self-play controls. `
 In this fixed scenario, `team_control` wins both cross-policy matches, and both self-play matches are draws. This small result is tied to a zone-counting objective and a weak baseline; it does not establish general strategic ability. See the policy document for exact assumptions. Future scenario work will start with fictional terrain, as chosen by the project owner.
 
 ## Run the checks
+
+Inspect the draft terrain layout separately from the game:
+
+```bash
+python tools/check_terrain_proposal.py
+```
+
+This checks connectivity and route lengths only. The current playable scenarios and AI comparison still use the original open grid.
 
 ```bash
 python -m unittest discover -s tests -v
