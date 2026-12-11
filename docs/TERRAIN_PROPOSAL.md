@@ -1,6 +1,6 @@
 # Two Routes: first fictional terrain proposal
 
-Status: route-choice direction selected by the project owner on 2026-12-11. The candidate layout below has passed geometry checks. Terrain is not yet integrated into the match engine, policies, or replay format.
+Status: route-choice direction selected by the project owner on 2026-12-11 and subsequently implemented as `two_routes`, with `route_control` as its matched reference. This document preserves the design-stage assumptions and original diagram (whose label reflects its draft status at the time). See [playable terrain results](TERRAIN_RESULTS.md) for current commands, policy behavior, and verification.
 
 ## Question to investigate
 
@@ -12,7 +12,7 @@ The first experiment concerns reactive path selection under equal information. P
 
 ![Two Routes proposal with direct and alternate paths](images/two-routes-proposal.png)
 
-The canonical proposal is [two_routes.proposal.json](../scenarios/two_routes.proposal.json). Its explicit status marks it as a design artifact, not a supported game save or a currently playable scenario.
+The archived proposal is [two_routes.proposal.json](../scenarios/two_routes.proposal.json). Its explicit status marks it as a design artifact, not a game save or an imported configuration. The implemented named scenarios in `scenarios.py` are checked against this layout by tests.
 
 - Map: 9 rows by 9 columns, indexed from zero.
 - One central 3-by-3 control zone: rows 3-5 and columns 3-5.

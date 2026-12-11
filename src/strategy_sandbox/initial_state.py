@@ -1,6 +1,7 @@
 """Create a fresh match state from a fixed scenario configuration."""
 
 from .models import GameState, ScenarioConfig
+from .scenarios import validate_config
 
 
 def create_initial_state(config: ScenarioConfig | None = None) -> GameState:
@@ -11,6 +12,7 @@ def create_initial_state(config: ScenarioConfig | None = None) -> GameState:
     """
 
     scenario = config if config is not None else ScenarioConfig()
+    validate_config(scenario)
 
     units_by_id = {}
     for unit in scenario.starting_units:

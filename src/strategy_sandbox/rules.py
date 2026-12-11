@@ -33,6 +33,8 @@ def validate_action(
         raise ValueError("The destination row is outside the map.")
     if not (0 <= destination_column < config.width):
         raise ValueError("The destination column is outside the map.")
+    if action.destination in config.blocked_cells:
+        raise ValueError("The destination is impassable terrain.")
 
     current_row, current_column = unit.position
     row_distance = abs(destination_row - current_row)

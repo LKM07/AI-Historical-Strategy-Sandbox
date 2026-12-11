@@ -1,4 +1,4 @@
-"""Record and reproduce matches for the fixed v0.1 control-zone scenario."""
+"""Record named scenarios and replay both original and terrain match records."""
 
 import json
 from collections.abc import Iterable
@@ -9,10 +9,13 @@ from pathlib import Path
 from .initial_state import create_initial_state
 from .models import Action, GameState, ScenarioConfig
 from .rules import apply_action
+from .scenarios import SCENARIO_NAMES, get_scenario
 
 
 FORMAT_VERSION = 1
 RULES_VERSION = "v0.1-control-zone-1"
+TERRAIN_FORMAT_VERSION = 2
+TERRAIN_RULES_VERSION = "v0.2-terrain-1"
 
 
 def state_snapshot(state: GameState) -> dict:
@@ -21,19 +24,24 @@ def state_snapshot(state: GameState) -> dict:
     return json.loads(json.dumps(asdict(state)))
 
 
-def scenario_snapshot(config: ScenarioConfig) -> dict:
+def scenario_snapshot(config: ScenarioConfig, terrain: bool = False) -> dict:
     """Include the full configuration, sorting the zone for stable output."""
 
     data = asdict(config)
     data["control_zone"] = sorted(config.control_zone)
+    if terrain:
+        data["blocked_cells"] = sorted(config.blocked_cells)
+    else:
+        data.pop("blocked_cells")  # Preserve the original v0.1 wire format.
     return json.loads(json.dumps(data))
 
 
 class MatchSession:
-    """Keep one default-scenario match and detached snapshots of its actions."""
+    """Keep a named-scenario match and detached snapshots of its actions."""
 
-    def __init__(self) -> None:
-        self.config = ScenarioConfig()
+    def __init__(self, scenario: str = "open") -> None:
+        self.scenario_name = scenario
+        self.config = get_scenario(scenario)
         self.state = create_initial_state(self.config)
         self._events: list[dict] = []
 
@@ -67,10 +75,11 @@ class MatchSession:
     def to_record(self) -> dict:
         """Export a detached record; an unfinished match remains ongoing."""
 
+        terrain = self.scenario_name != "open"
         return {
-            "format_version": FORMAT_VERSION,
-            "rules_version": RULES_VERSION,
-            "scenario": scenario_snapshot(self.config),
+            "format_version": TERRAIN_FORMAT_VERSION if terrain else FORMAT_VERSION,
+            "rules_version": TERRAIN_RULES_VERSION if terrain else RULES_VERSION,
+            "scenario": scenario_snapshot(self.config, terrain=terrain),
             "initial_state": state_snapshot(create_initial_state(self.config)),
             "events": deepcopy(self._events),
             "final_state": state_snapshot(self.state),
@@ -78,10 +87,10 @@ class MatchSession:
         }
 
 
-def run_actions(actions: Iterable[Action]) -> MatchSession:
+def run_actions(actions: Iterable[Action], scenario: str = "open") -> MatchSession:
     """Run a supplied sequence, recording both accepted and rejected attempts."""
 
-    session = MatchSession()
+    session = MatchSession(scenario)
     for action in actions:
         session.submit(action)
     return session
@@ -116,11 +125,24 @@ def _read_action(data: object) -> Action:
 def replay_record(record: object) -> MatchSession:
     """Recompute every event and reject records that disagree with the engine.
 
-    Only the fixed default scenario and this rules version are supported.
+    Only registered configurations and their associated versions are supported.
     This checks consistency, not the authenticity or origin of a record.
     """
 
-    session = MatchSession()
+    if not isinstance(record, dict):
+        raise ValueError("Invalid match record fields.")
+    version = record.get("format_version")
+    if type(version) is not int or version not in (FORMAT_VERSION, TERRAIN_FORMAT_VERSION):
+        raise ValueError("Unsupported match record version.")
+    names = ("open",) if version == FORMAT_VERSION else SCENARIO_NAMES[1:]
+    session = None
+    for name in names:
+        candidate = MatchSession(name)
+        if record.get("scenario") == candidate.to_record()["scenario"]:
+            session = candidate
+            break
+    if session is None:
+        raise ValueError("Unsupported or inconsistent record field: scenario.")
     expected = session.to_record()
     if not isinstance(record, dict) or set(record) != set(expected):
         raise ValueError("Invalid match record fields.")

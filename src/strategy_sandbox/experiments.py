@@ -5,17 +5,21 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from .policies import POLICY_NAMES, POLICY_VERSION, choose_action
+from .policies import (
+    ALL_POLICY_NAMES, POLICY_NAMES, POLICY_VERSION,
+    ROUTING_POLICY_NAMES, ROUTING_POLICY_VERSION, choose_action,
+)
 from .recording import MatchSession, replay_record
+from .scenarios import SCENARIO_NAMES, get_scenario
 
 
-def run_policy_match(red_policy: str, blue_policy: str) -> dict:
+def run_policy_match(red_policy: str, blue_policy: str, scenario: str = "open") -> dict:
     """Run a complete match and retain all evaluated choices for each action."""
 
-    if red_policy not in POLICY_NAMES or blue_policy not in POLICY_NAMES:
+    if red_policy not in ALL_POLICY_NAMES or blue_policy not in ALL_POLICY_NAMES:
         raise ValueError("A match requires two supported policy names.")
     policies = {"red": red_policy, "blue": blue_policy}
-    session = MatchSession()
+    session = MatchSession(scenario)
     decisions = []
     moves = {unit_id: 0 for unit_id in session.state.units}
     while session.state.status == "ongoing":
@@ -50,23 +54,26 @@ def run_policy_match(red_policy: str, blue_policy: str) -> dict:
     }
 
 
-def compare_policies() -> dict:
+def compare_policies(scenario: str = "open") -> dict:
     """Run two side assignments plus one self-play match for each policy."""
 
-    first, second = POLICY_NAMES
-    comparisons = [run_policy_match(first, second), run_policy_match(second, first)]
-    controls = [run_policy_match(policy, policy) for policy in POLICY_NAMES]
-    summary = {policy: {"wins": 0, "draws": 0, "losses": 0} for policy in POLICY_NAMES}
+    get_scenario(scenario)  # Reject unknown scenarios before running a match.
+    terrain = scenario != "open"
+    names = ROUTING_POLICY_NAMES if terrain else POLICY_NAMES
+    first, second = names
+    comparisons = [run_policy_match(first, second, scenario), run_policy_match(second, first, scenario)]
+    controls = [run_policy_match(policy, policy, scenario) for policy in names]
+    summary = {policy: {"wins": 0, "draws": 0, "losses": 0} for policy in names}
     for match in comparisons:
         status = match["metrics"]["status"]
         for team, policy in match["policies"].items():
             result = "draws" if status == "draw" else "wins" if status == f"{team}_won" else "losses"
             summary[policy][result] += 1
-    return {
-        "report_version": 1,
-        "policy_version": POLICY_VERSION,
+    report = {
+        "report_version": 2 if terrain else 1,
+        "policy_version": ROUTING_POLICY_VERSION if terrain else POLICY_VERSION,
         "conditions": {
-            "scenario": "fixed-v0.1-control-zone",
+            "scenario": scenario if terrain else "fixed-v0.1-control-zone",
             "information": "full board for both policies",
             "search": "one-step greedy evaluation of every legal move",
             "randomness": "none",
@@ -76,6 +83,9 @@ def compare_policies() -> dict:
         "self_play": controls,
         "summary": summary,
     }
+    if terrain:
+        report["scenario_name"] = scenario
+    return report
 
 
 def verify_report(report: object) -> dict:
@@ -88,7 +98,14 @@ def verify_report(report: object) -> dict:
 
     if not isinstance(report, dict):
         raise ValueError("Policy report must be a JSON object.")
-    if report.get("report_version") != 1 or report.get("policy_version") != POLICY_VERSION:
+    version = report.get("report_version")
+    scenario = "open" if version == 1 else report.get("scenario_name")
+    expected_policy = POLICY_VERSION if version == 1 else ROUTING_POLICY_VERSION
+    if (
+        type(version) is not int or version not in (1, 2)
+        or report.get("policy_version") != expected_policy
+        or (version == 2 and scenario not in SCENARIO_NAMES[1:])
+    ):
         raise ValueError("Unsupported report or policy version.")
     for group, count in (("comparisons", 2), ("self_play", 2)):
         matches = report.get(group)
@@ -98,13 +115,14 @@ def verify_report(report: object) -> dict:
             if not isinstance(match, dict):
                 raise ValueError("Invalid match entry.")
             replay_record(match.get("record"))
-    computed = compare_policies()
+    computed = compare_policies(scenario)
     if report != computed:
         raise ValueError("Report disagrees with the recomputed policies, metrics, or summary.")
     return computed
 
 
 def print_report(report: dict, trace: bool = False) -> None:
+    print(f"Scenario: {report['conditions']['scenario']}")
     for title, group in (("Side-swapped comparison", "comparisons"), ("Self-play controls", "self_play")):
         print(f"\n{title}")
         for match in report[group]:
@@ -130,7 +148,10 @@ def main() -> None:
     parser.add_argument("--save", type=Path, help="Write a new JSON report with all decisions and match records.")
     parser.add_argument("--replay", type=Path, help="Verify a report by rerunning the engine and policies.")
     parser.add_argument("--trace", action="store_true", help="Print every chosen action and its scoring explanation.")
+    parser.add_argument("--scenario", choices=SCENARIO_NAMES, help="Scenario to run (default: open).")
     args = parser.parse_args()
+    if args.replay is not None and args.scenario is not None:
+        parser.error("Replay reads the scenario from the report; omit --scenario.")
     if args.save is not None and args.save.exists():
         parser.error(f"Output already exists: {args.save}. Choose a new filename.")
     try:
@@ -139,7 +160,7 @@ def main() -> None:
                 report = verify_report(json.load(source))
             print("Policy report verified: actions, explanations, engine outcomes, and metrics agree.")
         else:
-            report = compare_policies()
+            report = compare_policies(args.scenario or "open")
         if args.save is not None:
             args.save.parent.mkdir(parents=True, exist_ok=True)
             with args.save.open("x", encoding="utf-8") as output:

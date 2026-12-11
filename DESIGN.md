@@ -46,7 +46,7 @@ The initial implementation uses Python dataclasses for named records, tuples for
 ## Action processing order
 
 1. Confirm the match is ongoing and the acting team has the turn.
-2. Validate unit ownership, movement distance and direction, map bounds, and destination occupancy.
+2. Validate unit ownership, movement distance and direction, map bounds, destination occupancy, and (for terrain scenarios) impassable cells.
 3. Apply a legal move; for an invalid move, keep the state unchanged and record the reason.
 4. Once both teams have moved, calculate zone control and update the score.
 5. Check the win condition, then the round limit.
@@ -58,11 +58,11 @@ Combat, casualties, supply, fog of war, terrain effects, diplomacy, historical d
 
 ## Recording and replay
 
-`recording.py` introduces `MatchSession` for the fixed default scenario. `submit()` calls the existing rules engine and records one structured action attempt. A rejected attempt records its reason and unchanged state. `run_actions()` consumes an explicit sequence without requiring terminal input. `cli.py` supplies manual input, a teaching demo, or a recorded sequence to this layer.
+`recording.py` introduces `MatchSession` for named scenarios, defaulting to the original open map. `submit()` calls the existing rules engine and records one structured action attempt. A rejected attempt records its reason and unchanged state. `run_actions()` consumes an explicit sequence without requiring terminal input. `cli.py` supplies manual input, a teaching demo, or a recorded sequence to this layer.
 
 JSON records use format version `1` and rules version `v0.1-control-zone-1`. They include the full configuration and initial state, all event snapshots, the final state, and a completion flag. Positions become JSON arrays, the control zone is sorted, and snapshots are detached from the mutable live state. Records omit timestamps so identical inputs produce identical output records.
 
-Replay supports only this default scenario and rules version. It starts a new match, validates the structure of each input action, calls the same engine, and compares every resulting event and final state with the saved record. It never loads a claimed winner directly into the simulation state. Increment the rules version when rule semantics change; backward-compatible migration is outside this milestone.
+The original default scenario keeps its version 1 record format. The two added 9-by-9 scenarios use record format 2 and rules version `v0.2-terrain-1`, including explicit wall cells. Replay recognizes registered configurations, starts a new match, validates each action, and compares every resulting event and final state with the saved record. It never loads a claimed winner directly into the simulation state. Tests preserve original v0.1 replay and the baseline policy report. Arbitrary scenario import and version migration are outside this milestone.
 
 The record stores only parsed action attempts. Terminal typing errors are not simulation events. An incomplete sequence stays `ongoing`. Attempts after the match has ended are recorded as rejected. JSON export occurs at the end of the command, refuses existing output files, and is not a crash-recovery system.
 
@@ -96,4 +96,6 @@ The v0.1 simulation-foundation completion criteria above are implemented and cov
 
 The first v0.2 extension now supplies two small, explainable rule-based policies using the same `Action` interface. They play with sides swapped and with self-play controls; each report records candidate scores and decisions. The v0.1 engine and record format remain the foundation. See [the policy experiment](docs/POLICIES.md) for definitions and results.
 
-The project owner chose fictional terrain before selecting historical battles on 2026-12-11. The next scenario discussion should identify a meaningful decision tradeoff before adding terrain mechanics. Historical thinker profiles still require separate sourcing and explicit assumptions. Entertainment versus research positioning and market demand remain unresolved. External interviews are deferred during the current learning prototype, as requested.
+The project owner chose fictional terrain and route choice on 2026-12-11. `route_control` and `two_routes` now provide matched 9-by-9 open/obstacle scenarios, both with a 16-round limit. `nearest_route` and `team_route` use BFS distances under current occupancy; the original policies remain unchanged. The observed terrain result exposes a coordination weakness in one-step team scoring. See [terrain results](docs/TERRAIN_RESULTS.md) before proposing a policy improvement.
+
+Historical thinker profiles still require separate sourcing and explicit assumptions. Entertainment versus research positioning and market demand remain unresolved. External interviews are deferred during the current learning prototype, as requested.

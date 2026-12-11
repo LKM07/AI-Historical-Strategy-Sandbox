@@ -6,6 +6,7 @@ from pathlib import Path
 from .demo import DEMO_ACTIONS
 from .models import Action, GameState, ScenarioConfig
 from .recording import MatchSession, load_replay, run_actions, save_record
+from .scenarios import SCENARIO_NAMES
 
 
 def render_board(state: GameState, config: ScenarioConfig) -> str:
@@ -26,6 +27,8 @@ def render_board(state: GameState, config: ScenarioConfig) -> str:
             position = (row, column)
             if position in occupied:
                 cells.append(occupied[position])
+            elif position in config.blocked_cells:
+                cells.append("XX")
             elif position in config.control_zone:
                 cells.append("##")
             else:
@@ -35,15 +38,16 @@ def render_board(state: GameState, config: ScenarioConfig) -> str:
     return "\n".join(lines)
 
 
-def play() -> MatchSession:
+def play(scenario: str = "open") -> MatchSession:
     """Play the scenario by entering moves for Red and Blue in turn."""
 
-    session = MatchSession()
+    session = MatchSession(scenario)
     config = session.config
 
     print("AI Historical Strategy Sandbox - terminal prototype")
     print("Both teams are controlled by people. Type q when asked for a unit to quit.")
-    print("The ## cells form the central control zone. Coordinates are row column.\n")
+    print(f"Scenario: {scenario}. ## = control zone; XX = impassable terrain.")
+    print("Coordinates are row column.\n")
 
     while session.state.status == "ongoing":
         state = session.state
@@ -135,7 +139,12 @@ def main() -> None:
     mode.add_argument("--demo", action="store_true", help="Run the supplied teaching sequence.")
     mode.add_argument("--replay", type=Path, help="Recompute and verify a saved JSON record.")
     parser.add_argument("--save", type=Path, help="Save a JSON record to a new file.")
+    parser.add_argument("--scenario", choices=SCENARIO_NAMES, help="Manual-play scenario (default: open).")
     args = parser.parse_args()
+    if args.replay is not None and args.scenario is not None:
+        parser.error("Replay reads the scenario from its record; omit --scenario.")
+    if args.demo and args.scenario not in (None, "open"):
+        parser.error("The scripted demo is defined only for the open scenario.")
 
     if args.save is not None and args.save.exists():
         parser.error(f"Output already exists: {args.save}. Choose a new filename.")
@@ -149,7 +158,7 @@ def main() -> None:
             session = run_actions(DEMO_ACTIONS)
             print_events(session)
         else:
-            session = play()
+            session = play(args.scenario or "open")
         if args.save is not None:
             save_record(session, args.save)
             print(f"Saved match record: {args.save}")

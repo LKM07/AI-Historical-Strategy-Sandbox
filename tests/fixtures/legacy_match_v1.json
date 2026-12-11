@@ -1,0 +1,883 @@
+{
+  "complete": true,
+  "events": [
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          2,
+          1
+        ],
+        "team": "red",
+        "unit_id": "red-1"
+      },
+      "reason": null,
+      "round": 1,
+      "state_after": {
+        "actions_taken_this_round": 1,
+        "next_team": "blue",
+        "round_number": 1,
+        "round_starter": "red",
+        "scores": {
+          "blue": 0,
+          "red": 0
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              1
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              0
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 1
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          2,
+          5
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "reason": null,
+      "round": 1,
+      "state_after": {
+        "actions_taken_this_round": 0,
+        "next_team": "blue",
+        "round_number": 2,
+        "round_starter": "blue",
+        "scores": {
+          "blue": 0,
+          "red": 0
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              5
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              1
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              0
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 2
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          2,
+          4
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "reason": null,
+      "round": 2,
+      "state_after": {
+        "actions_taken_this_round": 1,
+        "next_team": "red",
+        "round_number": 2,
+        "round_starter": "blue",
+        "scores": {
+          "blue": 0,
+          "red": 0
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              1
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              0
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 3
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          2,
+          2
+        ],
+        "team": "red",
+        "unit_id": "red-1"
+      },
+      "reason": null,
+      "round": 2,
+      "state_after": {
+        "actions_taken_this_round": 0,
+        "next_team": "red",
+        "round_number": 3,
+        "round_starter": "red",
+        "scores": {
+          "blue": 0,
+          "red": 0
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              0
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 4
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          4,
+          1
+        ],
+        "team": "red",
+        "unit_id": "red-2"
+      },
+      "reason": null,
+      "round": 3,
+      "state_after": {
+        "actions_taken_this_round": 1,
+        "next_team": "blue",
+        "round_number": 3,
+        "round_starter": "red",
+        "scores": {
+          "blue": 0,
+          "red": 0
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              1
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 5
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          3,
+          4
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "reason": null,
+      "round": 3,
+      "state_after": {
+        "actions_taken_this_round": 0,
+        "next_team": "blue",
+        "round_number": 4,
+        "round_starter": "blue",
+        "scores": {
+          "blue": 0,
+          "red": 0
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              3,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              1
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 6
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          2,
+          4
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "reason": null,
+      "round": 4,
+      "state_after": {
+        "actions_taken_this_round": 1,
+        "next_team": "red",
+        "round_number": 4,
+        "round_starter": "blue",
+        "scores": {
+          "blue": 0,
+          "red": 0
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              1
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 7
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          4,
+          2
+        ],
+        "team": "red",
+        "unit_id": "red-2"
+      },
+      "reason": null,
+      "round": 4,
+      "state_after": {
+        "actions_taken_this_round": 0,
+        "next_team": "red",
+        "round_number": 5,
+        "round_starter": "red",
+        "scores": {
+          "blue": 0,
+          "red": 1
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 8
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          3,
+          2
+        ],
+        "team": "red",
+        "unit_id": "red-1"
+      },
+      "reason": null,
+      "round": 5,
+      "state_after": {
+        "actions_taken_this_round": 1,
+        "next_team": "blue",
+        "round_number": 5,
+        "round_starter": "red",
+        "scores": {
+          "blue": 0,
+          "red": 1
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              3,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 9
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          3,
+          4
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "reason": null,
+      "round": 5,
+      "state_after": {
+        "actions_taken_this_round": 0,
+        "next_team": "blue",
+        "round_number": 6,
+        "round_starter": "blue",
+        "scores": {
+          "blue": 0,
+          "red": 2
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              3,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              3,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 10
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          2,
+          4
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "reason": null,
+      "round": 6,
+      "state_after": {
+        "actions_taken_this_round": 1,
+        "next_team": "red",
+        "round_number": 6,
+        "round_starter": "blue",
+        "scores": {
+          "blue": 0,
+          "red": 2
+        },
+        "status": "ongoing",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              3,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 11
+    },
+    {
+      "accepted": true,
+      "action": {
+        "destination": [
+          2,
+          2
+        ],
+        "team": "red",
+        "unit_id": "red-1"
+      },
+      "reason": null,
+      "round": 6,
+      "state_after": {
+        "actions_taken_this_round": 2,
+        "next_team": "blue",
+        "round_number": 6,
+        "round_starter": "blue",
+        "scores": {
+          "blue": 0,
+          "red": 3
+        },
+        "status": "red_won",
+        "units": {
+          "blue-1": {
+            "position": [
+              2,
+              4
+            ],
+            "team": "blue",
+            "unit_id": "blue-1"
+          },
+          "blue-2": {
+            "position": [
+              4,
+              6
+            ],
+            "team": "blue",
+            "unit_id": "blue-2"
+          },
+          "red-1": {
+            "position": [
+              2,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-1"
+          },
+          "red-2": {
+            "position": [
+              4,
+              2
+            ],
+            "team": "red",
+            "unit_id": "red-2"
+          }
+        }
+      },
+      "step": 12
+    }
+  ],
+  "final_state": {
+    "actions_taken_this_round": 2,
+    "next_team": "blue",
+    "round_number": 6,
+    "round_starter": "blue",
+    "scores": {
+      "blue": 0,
+      "red": 3
+    },
+    "status": "red_won",
+    "units": {
+      "blue-1": {
+        "position": [
+          2,
+          4
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "blue-2": {
+        "position": [
+          4,
+          6
+        ],
+        "team": "blue",
+        "unit_id": "blue-2"
+      },
+      "red-1": {
+        "position": [
+          2,
+          2
+        ],
+        "team": "red",
+        "unit_id": "red-1"
+      },
+      "red-2": {
+        "position": [
+          4,
+          2
+        ],
+        "team": "red",
+        "unit_id": "red-2"
+      }
+    }
+  },
+  "format_version": 1,
+  "initial_state": {
+    "actions_taken_this_round": 0,
+    "next_team": "red",
+    "round_number": 1,
+    "round_starter": "red",
+    "scores": {
+      "blue": 0,
+      "red": 0
+    },
+    "status": "ongoing",
+    "units": {
+      "blue-1": {
+        "position": [
+          2,
+          6
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      "blue-2": {
+        "position": [
+          4,
+          6
+        ],
+        "team": "blue",
+        "unit_id": "blue-2"
+      },
+      "red-1": {
+        "position": [
+          2,
+          0
+        ],
+        "team": "red",
+        "unit_id": "red-1"
+      },
+      "red-2": {
+        "position": [
+          4,
+          0
+        ],
+        "team": "red",
+        "unit_id": "red-2"
+      }
+    }
+  },
+  "rules_version": "v0.1-control-zone-1",
+  "scenario": {
+    "control_zone": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "height": 7,
+    "max_rounds": 8,
+    "starting_units": [
+      {
+        "position": [
+          2,
+          0
+        ],
+        "team": "red",
+        "unit_id": "red-1"
+      },
+      {
+        "position": [
+          4,
+          0
+        ],
+        "team": "red",
+        "unit_id": "red-2"
+      },
+      {
+        "position": [
+          2,
+          6
+        ],
+        "team": "blue",
+        "unit_id": "blue-1"
+      },
+      {
+        "position": [
+          4,
+          6
+        ],
+        "team": "blue",
+        "unit_id": "blue-2"
+      }
+    ],
+    "target_score": 3,
+    "width": 7
+  }
+}

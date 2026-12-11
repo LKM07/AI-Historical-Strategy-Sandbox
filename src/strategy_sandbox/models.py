@@ -53,6 +53,7 @@ class ScenarioConfig:
     starting_units: tuple[Unit, ...] = field(default_factory=_default_starting_units)
     max_rounds: int = 8
     target_score: int = 3
+    blocked_cells: frozenset[Position] = field(default_factory=frozenset)
 
 
 @dataclass

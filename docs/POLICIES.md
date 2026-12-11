@@ -62,4 +62,4 @@ Ordinary match replay verifies world-state transitions. Experiment replay additi
 
 ## Next design question
 
-The user chose to explore fictional terrain before selecting historical battles. The current open grid has no obstacles, movement costs, or supply. Once both sides occupy the zone, this simple objective can remain tied. A future scenario should introduce one clearly specified tradeoff at a time, and compare it against this original baseline before making stronger claims about strategy. Fictional terrain design and scenario assumptions should be recorded before changing the engine.
+The user chose to explore fictional terrain before selecting historical battles. The original open grid and its two baseline policies remain available. The next extension adds two matched 9-by-9 maps and separately named BFS policies; see [playable terrain results](TERRAIN_RESULTS.md). Those experiments reveal a coordination failure under congestion, reinforcing the need to inspect decisions rather than judging an algorithm only by its win count. Movement costs, supply, and historical profiles are still absent.

@@ -4,7 +4,7 @@ An educational prototype for comparing strategy decision systems in small, contr
 
 ## Project status
 
-**v0.1 is a working simulation foundation; the first v0.2 policy experiment is now available.** You can play both teams manually, run a supplied action sequence, save a JSON record, and replay it through the rules engine. Two simple rule-based policies can also play automatically, with recorded candidate scores and explanations. Historical doctrine profiles, graphics, learning algorithms, and historical-battle reconstruction are future work.
+**v0.2 now includes playable fictional terrain and route-aware policies.** You can play named scenarios manually, compare automatic policies, save records, and replay decisions through the rules engine. The original v0.1 map and its baseline experiments remain available. Historical doctrine profiles, graphical gameplay, learning algorithms, and historical-battle reconstruction are future work.
 
 This milestone demonstrates a reproducible rules engine. It does not establish strategic depth, historical validity, or market demand.
 
@@ -24,7 +24,8 @@ These rules are a prototype design and may change during implementation. The sce
 - [Learning guide](docs/LEARNING_GUIDE.md): how the files fit together and what to study next.
 - [Policy experiment](docs/POLICIES.md): baseline definitions, experimental conditions, results, and limitations.
 - [Project decisions](docs/DECISIONS.md): agreed direction and working arrangements.
-- [First terrain proposal](docs/TERRAIN_PROPOSAL.md): a selected route-choice direction, map diagram, and verified geometry. This draft is not yet playable.
+- [First terrain design](docs/TERRAIN_PROPOSAL.md): route-choice assumptions, the original map diagram, and geometry evidence.
+- [Playable terrain results](docs/TERRAIN_RESULTS.md): commands, matched comparisons, observed policy failure, and replay compatibility.
 
 ## Run the terminal prototype
 
@@ -61,7 +62,7 @@ Records are written on a normal finish, `q`, end of input, or Ctrl+C at an input
 
 Each record includes the rules version, full scenario configuration, initial state, structured action attempts, rejection reasons, state after every attempt, and final state. Input that cannot be parsed into an action, such as `hello` for coordinates, is reported by the terminal and is not included in the match record.
 
-Replay recomputes every action and compares the resulting states with the record. It rejects inconsistent results and unsupported scenarios or versions. v0.1 supports only the fixed default scenario; replay does not resume a saved game. A successful replay checks consistency, not who created the file or whether its assumptions describe history.
+Replay recomputes every action and compares the resulting states with the record. It rejects inconsistent results and unsupported scenarios or versions. It supports the original default scenario and the two registered terrain-study configurations; replay does not resume a saved game. A successful replay checks consistency, not who created the file or whether its assumptions describe history.
 
 ## Run the first AI policy comparison
 
@@ -75,7 +76,20 @@ python -m src.strategy_sandbox.experiments --replay runs/policies-01.json
 
 The experiment swaps Red/Blue assignments and includes two self-play controls. `--trace` shows the chosen moves and scoring explanations; JSON reports additionally include every candidate and score. Experiment replay verifies policy decisions as well as engine outcomes. These reports use the `experiments` command, while ordinary match records use `cli --replay`.
 
-In this fixed scenario, `team_control` wins both cross-policy matches, and both self-play matches are draws. This small result is tied to a zone-counting objective and a weak baseline; it does not establish general strategic ability. See the policy document for exact assumptions. Future scenario work will start with fictional terrain, as chosen by the project owner.
+In the original fixed scenario, `team_control` wins both cross-policy matches, and both self-play matches are draws. This small result is tied to a zone-counting objective and a weak baseline; it does not establish general strategic ability. See the policy document for exact assumptions.
+
+## Play and compare the route-choice maps
+
+```bash
+python -m src.strategy_sandbox.cli --scenario two_routes
+python -m src.strategy_sandbox.experiments --scenario route_control
+python -m src.strategy_sandbox.experiments --scenario two_routes --trace --save runs/terrain-01.json
+python -m src.strategy_sandbox.experiments --replay runs/terrain-01.json
+```
+
+`route_control` and `two_routes` are matched 9-by-9 scenarios with the same starts, target, and 16-round limit. Only `two_routes` has walls (`XX` in the terminal). Both experiment commands use the new `nearest_route` and `team_route` policies, which calculate route distances using BFS and current occupancy. The original `open` scenario remains the default.
+
+On the open reference, `team_route` wins both side assignments. On the wall map, `nearest_route` wins both: the greedy team policy gets caught in an occupancy-related movement loop. This is a measured coordination weakness, not proof of general strategic superiority. See [the full terrain results](docs/TERRAIN_RESULTS.md) for the action trace and limitations.
 
 ## Run the checks
 
@@ -85,7 +99,7 @@ Inspect the draft terrain layout separately from the game:
 python tools/check_terrain_proposal.py
 ```
 
-This checks connectivity and route lengths only. The current playable scenarios and AI comparison still use the original open grid.
+This diagnostic checks the archived proposal's connectivity and route lengths only. The playable named scenarios are separately checked against that layout in the test suite.
 
 ```bash
 python -m unittest discover -s tests -v
