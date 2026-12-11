@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local editor preferences and generated match recordings
+/.vscode/settings.json
+/runs/

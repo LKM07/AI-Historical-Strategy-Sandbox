@@ -35,7 +35,7 @@ The first code step separates three concepts:
 
 1. **`ScenarioConfig`** stores fixed rules and starting positions.
 2. **`GameState`** stores values that change during one match: round, unit positions, scores, next team, and status.
-3. **`Action`** describes one team's attempted move. A later event record will capture the action and resulting state for replay.
+3. **`Action`** describes one team's attempted move. `MatchSession` captures the action and resulting state for replay.
 
 The initial implementation uses Python dataclasses for named records, tuples for grid positions, and dictionaries for units and scores. These choices will be explained as we implement them.
 
@@ -54,7 +54,25 @@ The initial implementation uses Python dataclasses for named records, tuples for
 
 ## Out of scope for v0.1
 
-Combat, casualties, supply, fog of war, terrain effects, diplomacy, historical data, random events, AI profiles, LLMs, reinforcement learning, graphics, save-file loading, and networking.
+Combat, casualties, supply, fog of war, terrain effects, diplomacy, historical data, random events, AI profiles, LLMs, reinforcement learning, graphics, resuming a saved game, custom-scenario import, and networking. Loading a record for read-only replay is included.
+
+## Recording and replay
+
+`recording.py` introduces `MatchSession` for the fixed default scenario. `submit()` calls the existing rules engine and records one structured action attempt. A rejected attempt records its reason and unchanged state. `run_actions()` consumes an explicit sequence without requiring terminal input. `cli.py` supplies manual input, a teaching demo, or a recorded sequence to this layer.
+
+JSON records use format version `1` and rules version `v0.1-control-zone-1`. They include the full configuration and initial state, all event snapshots, the final state, and a completion flag. Positions become JSON arrays, the control zone is sorted, and snapshots are detached from the mutable live state. Records omit timestamps so identical inputs produce identical output records.
+
+Replay supports only this default scenario and rules version. It starts a new match, validates the structure of each input action, calls the same engine, and compares every resulting event and final state with the saved record. It never loads a claimed winner directly into the simulation state. Increment the rules version when rule semantics change; backward-compatible migration is outside this milestone.
+
+The record stores only parsed action attempts. Terminal typing errors are not simulation events. An incomplete sequence stays `ongoing`. Attempts after the match has ended are recorded as rejected. JSON export occurs at the end of the command, refuses existing output files, and is not a crash-recovery system.
+
+## Current limitations
+
+- Both teams can keep two units inside the zone and maintain a tie. The zone removes the original single-cell lockout but does not guarantee interesting strategic choices.
+- Red always starts round one. Alternating the starter each round does not establish fairness between different policies; future comparisons must swap sides and measure this effect.
+- Repeating an identical deterministic sequence checks reproducibility. It does not provide independent evidence or statistical uncertainty estimates.
+- The demo is intentionally scripted to show scoring. It measures neither AI ability nor historical doctrine quality.
+- Replay checks consistency with this engine, not provenance, historical truth, or the correctness of the engine's assumptions.
 
 ## Completion criteria
 
@@ -69,3 +87,11 @@ Combat, casualties, supply, fog of war, terrain effects, diplomacy, historical d
 - Start with a fictional symmetric scenario to avoid mixing historical source research with engine development.
 - Use a control zone to keep the target contestable without combat rules.
 - Exclude randomness initially so action sequences are deterministic; consider seeded repeat trials in a later version.
+- Store explicit configuration and rule versions in records, while restricting replay to the default scenario for v0.1.
+- Keep local editor settings and generated match records outside version control; use commands to reproduce the demo.
+
+## Milestone status and next step
+
+The v0.1 simulation-foundation completion criteria above are implemented and covered by automated checks. This is a technical learning milestone, not the full historical strategy product MVP.
+
+The next candidate milestone is two small, explainable rule-based policies using the same `Action` interface. First inspect whether the scenario offers meaningful choices, then compare policies with sides swapped and record their decisions. Use behavioral names for these baselines; historical thinker profiles require separate sourcing and explicit assumptions. Entertainment versus research positioning and market demand remain unresolved. External interviews are deferred during the current learning prototype, as requested.
