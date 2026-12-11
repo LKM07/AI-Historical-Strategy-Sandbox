@@ -4,7 +4,7 @@ An educational prototype for comparing strategy decision systems in small, contr
 
 ## Project status
 
-**v0.1 is a working simulation foundation.** You can play both teams manually, run a supplied action sequence, save a JSON record, and replay it through the rules engine. Automated checks cover the core rules and recording behavior. AI commanders, historical doctrine profiles, graphics, and historical-battle reconstruction are future work.
+**v0.1 is a working simulation foundation; the first v0.2 policy experiment is now available.** You can play both teams manually, run a supplied action sequence, save a JSON record, and replay it through the rules engine. Two simple rule-based policies can also play automatically, with recorded candidate scores and explanations. Historical doctrine profiles, graphics, learning algorithms, and historical-battle reconstruction are future work.
 
 This milestone demonstrates a reproducible rules engine. It does not establish strategic depth, historical validity, or market demand.
 
@@ -22,6 +22,8 @@ These rules are a prototype design and may change during implementation. The sce
 
 - [Technical design](DESIGN.md): rules, state model, and implementation boundaries.
 - [Learning guide](docs/LEARNING_GUIDE.md): how the files fit together and what to study next.
+- [Policy experiment](docs/POLICIES.md): baseline definitions, experimental conditions, results, and limitations.
+- [Project decisions](docs/DECISIONS.md): agreed direction and working arrangements.
 
 ## Run the terminal prototype
 
@@ -59,6 +61,20 @@ Records are written on a normal finish, `q`, end of input, or Ctrl+C at an input
 Each record includes the rules version, full scenario configuration, initial state, structured action attempts, rejection reasons, state after every attempt, and final state. Input that cannot be parsed into an action, such as `hello` for coordinates, is reported by the terminal and is not included in the match record.
 
 Replay recomputes every action and compares the resulting states with the record. It rejects inconsistent results and unsupported scenarios or versions. v0.1 supports only the fixed default scenario; replay does not resume a saved game. A successful replay checks consistency, not who created the file or whether its assumptions describe history.
+
+## Run the first AI policy comparison
+
+```bash
+python -m src.strategy_sandbox.experiments
+python -m src.strategy_sandbox.experiments --trace --save runs/policies-01.json
+python -m src.strategy_sandbox.experiments --replay runs/policies-01.json
+```
+
+`nearest_unit` focuses on the moved unit's proximity to the objective. `team_control` favors bringing the whole team into the control zone. Both are deterministic, one-step heuristics with full board information and the same legal actions. They are neither trained models nor historical doctrine profiles.
+
+The experiment swaps Red/Blue assignments and includes two self-play controls. `--trace` shows the chosen moves and scoring explanations; JSON reports additionally include every candidate and score. Experiment replay verifies policy decisions as well as engine outcomes. These reports use the `experiments` command, while ordinary match records use `cli --replay`.
+
+In this fixed scenario, `team_control` wins both cross-policy matches, and both self-play matches are draws. This small result is tied to a zone-counting objective and a weak baseline; it does not establish general strategic ability. See the policy document for exact assumptions. Future scenario work will start with fictional terrain, as chosen by the project owner.
 
 ## Run the checks
 

@@ -1,4 +1,4 @@
-# Learning the v0.1 simulation
+# Learning the simulation and its first policies
 
 The immediate goal is to understand how a command becomes a reproducible change in a simulated world. No paid service or model API is required for this milestone.
 
@@ -12,9 +12,12 @@ The immediate goal is to understand how a command becomes a reproducible change 
 | `recording.py` | Remember attempts and reproduce a match | Composition, deep copies, JSON serialization, versioning |
 | `demo.py` | Supply a complete teaching sequence | Data-driven execution, separation of input from rules |
 | `cli.py` | Read input and show the simulation | Command-line arguments, input parsing, presentation |
+| `policies.py` | Score legal moves and choose one from the current state | Heuristics, Manhattan distance, lexicographic ordering, deterministic tie-breaking |
+| `experiments.py` | Run side swaps and self-play, then audit results | Controlled comparisons, metrics, reproducibility, report versioning |
 | `tests/test_simulation.py` | Check important behaviors automatically | Invariants, regression tests, temporary files, process exit codes |
+| `tests/test_policies.py` | Check decisions and experiment reports | Purity, mirrored positions, outcome and explanation auditing |
 
-The flow is `input -> Action -> MatchSession.submit() -> apply_action() -> new state -> event snapshot -> display`. A future AI policy will provide actions at the same input boundary. The engine will continue to decide what actually happens.
+The flow is `input -> Action -> MatchSession.submit() -> apply_action() -> new state -> event snapshot -> display`. The new AI policies provide actions at the same input boundary. The engine continues to decide what actually happens.
 
 ## Trace one move
 
@@ -43,6 +46,10 @@ Run the demo with `--demo --save runs/learning-01.json`, then replay that file w
 
 Then open a copy of the JSON file and change the claimed final winner. Replay should reject the copy because its result disagrees with the engine. Keep the original record for comparison.
 
-## Before calling it strategic AI
+## From a fixed script to a policy
 
-The demo follows a fixed script. It cannot inspect a position and decide what to do next. A policy will need to select an action from the current observation, with an explanation we can inspect. A useful comparison will also need scenarios where different choices have meaningful consequences. The current control-zone game may produce persistent ties, so winning this toy scenario alone would be a weak measure of strategic intelligence.
+The demo follows a fixed script. The new policies inspect the current position, enumerate legal actions, score them, and choose a move. This is a basic form of rule-based AI; there is no training stage, model download, or API cost.
+
+Run `python -m src.strategy_sandbox.experiments --trace`. Notice when one policy continues moving its first unit and the other starts moving its second. The latter evaluates the whole team's positions. Lower score tuples win, compared left to right. For example, `(-2, 0, 4)` beats `(-1, 1, 2)` because two units in the zone take priority over every later field. This is an explicit preference we programmed, not something the policy discovered by learning.
+
+Read [the policy specification](POLICIES.md) before interpreting the winners. An AI comparison needs scenarios where different choices have meaningful consequences. The current zone-counting objective strongly favors team occupancy and can produce persistent ties; winning this toy scenario alone is a weak measure of strategic intelligence. The agreed next direction is fictional terrain, with historical battles deferred.
